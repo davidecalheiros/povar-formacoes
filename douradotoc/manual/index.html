@@ -477,9 +477,12 @@ Depois: Trabalhadora: PESSOA-001, NIF-001, IBAN-001
 <li>Se um artigo for citado, abrir a página: a fonte tem de confirmar.</li>
 <li>Confirmar sempre a vigência no dia.</li>
 <li>Aceder à Ordem com palavra-passe através de uma extensão do browser: só com condições (perfil separado, a pessoa entra, supervisionado, sessão fechada) e os termos da Ordem por verificar. Não faz parte da formação.</li>
-</ul></section><section class="sec" id="s11"><h2>11. Folha de trabalho</h2><p>Siga estes passos no ecrã durante a formação. Cada bloco tem passos, "deve aparecer" e "se falhar". Em cada bloco há "o vosso caso": um caso real recorrente, descrito sem nomes, NIF nem valores. Também em ficheiro: <a href="folha-de-trabalho.md">folha-de-trabalho.md</a>.</p>
+</ul></section><section class="sec" id="s11"><h2>11. Folha de trabalho</h2><p>Siga estes passos no ecrã durante a formação. Cada bloco tem contexto, um exemplo resolvido, passos com "deve aparecer" e "se falhar", e "o vosso caso": um caso real recorrente, descrito sem nomes, NIF nem valores. Também em ficheiro: <a href="folha-de-trabalho.md">folha-de-trabalho.md</a>.</p>
 <p>Regra de ouro: o que é importante nunca depende só de pedir.</p>
 <h3>A. Configurar a máquina</h3>
+<p><strong>Contexto.</strong> Sem regras, o Claude é um colega novo que ninguém orientou: não sabe que só escreve rascunhos, onde guardar o que faz, nem que valores usar. Com o CLAUDE.md da casa e as skills, trabalha como o escritório trabalha.</p>
+<p><strong>Exemplo resolvido</strong> (exemplo, pode não sair igual). Pedido mau: "Ajuda-me com a contabilidade." Pedido bom: "Que regras do CLAUDE.md e que skills tens carregadas?" O Claude responde algo como: regras da raiz (só rascunhos de email; números só com parâmetros com fonte e data; saídas só em <code>_Claude</code>; consultar o <code>MAPA-DE-PASTAS.md</code> e o <code>CARTEIRA.md</code>; dados de pessoas só em cópias anonimizadas) e as 9 skills do kit. Verificar: bate com o <code>CLAUDE.md</code> da raiz e com as 9 pastas do kit? Erro típico: lista menos skills (faltam pastas por copiar) ou cita regras que não estão no ficheiro (não carregou a pasta certa). Aconselhamos: começar sempre por esta pergunta numa sessão nova.</p>
+<p><strong>Passos:</strong></p>
 <ol>
 <li><strong>Conta.</strong> Abra a aplicação Claude, entre com a conta da empresa e abra o separador Code.<ul>
 <li>Deve aparecer: o separador Code e a escolha de uma pasta.</li>
@@ -521,6 +524,10 @@ Depois: Trabalhadora: PESSOA-001, NIF-001, IBAN-001
 </li>
 </ol>
 <h3>B. Perguntar às pastas, mapa e CLAUDE.md</h3>
+<p><strong>Contexto.</strong> A Marta pergunta por email se ainda pode deduzir uma fatura de novembro. A Beatriz abre quatro pastas (2026, novembro, IVA, correspondência) para confirmar o que foi recebido. Com 120 clientes, é tempo gasto todos os dias.</p>
+<p><strong>Exemplo resolvido: pedir.</strong> Pedido mau: "Vê o IVA da padaria." Pedido bom: "Na pasta da Padaria Estrela do Mar, procura em 2026/2026-11/IVA o resumo de IVA de novembro. Diz o caminho do ficheiro, resume em três linhas e indica o que não conseguiste confirmar." O Claude responde algo como: ficheiro <code>2026/2026-11/IVA/resumo_IVA_2026-11.xlsx</code>; vendas base 21000,00 e IVA 4830,00; compras e despesas base 13980,00 e IVA 3215,40; IVA a pagar 1614,60; por confirmar: não consta nenhuma data de entrega. Verificar: abrir o ficheiro e conferir 4830,00 menos 3215,40 = 1614,60. Erro típico: citar o mês errado ou inventar um prazo.</p>
+<p><strong>Exemplo resolvido: o mapa e o CLAUDE.md em bruto.</strong> O mapa tem a estrutura (<code>&lt;cliente&gt;/&lt;ano&gt;/&lt;ano-mês&gt;/&lt;tema&gt;/</code>) e a contagem de pastas que se repetem, sem nomes de clientes. O CLAUDE.md proposto em <code>_Claude/notas</code> tem: como está organizada a pasta, particularidades (com [a confirmar] onde falta) e o que nunca se faz. Verificar: o que o Claude inventou? Erro típico: NIF, gerente ou contactos que não estão nos ficheiros. O Claude faz, vocês validam.</p>
+<p><strong>Passos:</strong></p>
 <ol>
 <li><strong>Perguntar.</strong> Na pasta da Padaria Estrela do Mar:</li>
 </ol>
@@ -557,6 +564,10 @@ Depois: Trabalhadora: PESSOA-001, NIF-001, IBAN-001
 <pre><code>- Isto não precisa de anonimização: não passa dados pessoais. Perguntas que exigem valores reais (somar salários de vários clientes) ficam para depois, com cópia anonimizada ou folha de cálculo agregada. Nomes de clientes também são confidenciais: usar códigos.
 </code></pre>
 <h3>C. Dados: anonimizar e calcular na cópia</h3>
+<p><strong>Contexto.</strong> Chega um mapa de salários de 40 trabalhadores e querem-se os líquidos. O Claude lê tudo o que lhe damos, e o que lê sai do computador. A pergunta não é "o Claude é seguro?", é "o que lhe damos a ler?". Nunca se promete risco zero.</p>
+<p><strong>As quatro defesas e como se garante cada uma.</strong> (1) Abrir só a pasta de um cliente: hábito e a skill <code>protecao-de-dados</code>; depende de nós. (2) Bloquear o sensível: regras deny, aplicadas pela aplicação e não pelo juízo do Claude; com o limite do terminal. (3) Cópia anonimizada: script local, determinístico, com o mapa fora da pasta. (4) Deixar de fora: decisão da direção e DPA. Escala de força: pedir no prompt (fraco), CLAUDE.md e skill (orientam), regras deny (impostas), não dar acesso (o mais forte). O que é importante nunca depende só de pedir.</p>
+<p><strong>Exemplo resolvido</strong> (exemplo, parâmetros sem fonte oficial). Antes (nunca se mostra): <code>Trabalhador: Bruno Matos, NIF 299000022, NISS 12000000022, IBAN PT50 0000 0000 0000 0000 0002 2, base 950,00, 19 dias</code>. Depois, na cópia: <code>Trabalhador: PESSOA-002, NIF-002, NISS-002, IBAN-003, base 950,00, 19 dias</code>. Pedido: "Calcula o líquido da PESSOA-002, mostrando a conta e os parâmetros." O Claude responde algo como: 950,00 menos SS 95,00 menos retenção 114,00 mais subsídio isento 114,00 = 855,00. Verificar: pesquisar 9 dígitos, 11 dígitos, <code>PT50</code> e <code>@</code> na cópia e ler à procura de nomes. Erro típico: um nome ou uma morada que a lista não tinha.</p>
+<p><strong>Passos:</strong></p>
 <ol>
 <li><strong>Exemplo fictício.</strong> Use a pasta <code>Salarios-confidencial</code> da Clínica (ficheiros inventados) e a lista <code>_escritorio/modelos/nomes-exemplo.txt</code>.</li>
 <li><strong>Correr o script fora do Claude.</strong><ul>
@@ -586,6 +597,9 @@ Depois: Trabalhadora: PESSOA-001, NIF-001, IBAN-001
 </li>
 </ol>
 <h3>D. Email no vosso tom</h3>
+<p><strong>Contexto.</strong> A Marta pergunta se falta alguma fatura de novembro. A Beatriz responde curto e simpático, outra colega mais formal. O Claude escreve o rascunho, mas tem de soar a cada uma, e nunca envia.</p>
+<p><strong>Exemplo resolvido</strong> (exemplo). Antes (genérico): "Prezada cliente, informamos que foram identificadas pendências documentais relativas ao período de novembro. Solicita-se o envio com a maior brevidade." Depois, na voz da Beatriz: "Bom dia Marta, faltam duas faturas de novembro: farinhas e embalagens. A Moagem Fictícia diz que emite as de farinhas até 5 de dezembro. Envie quando puder. Obrigada, Beatriz." Origem: <code>IVA/checklist_documentos_2026-11.xlsx</code> e <code>Correspondencia/carta_fornecedor_farinhas.docx</code>. Verificar: a lista bate com a checklist? Erro típico: dizer o número errado de faturas, dar um prazo que não consta ou prometer algo.</p>
+<p><strong>Passos:</strong></p>
 <ol>
 <li>Escreva três emails fictícios à vossa maneira. Peça ao Claude:</li>
 </ol>
@@ -603,6 +617,9 @@ Depois: Trabalhadora: PESSOA-001, NIF-001, IBAN-001
 - O vosso caso: um email que respondem muitas vezes, sem nomes.
 </code></pre>
 <h3>E. Salários, contratação e cessação, com fonte oficial e segunda leitura</h3>
+<p><strong>Contexto.</strong> Um cliente vai contratar uma pessoa em janeiro e quer o custo mensal e o líquido hoje. A conta faz-se à mão, com taxas de memória, e ninguém a revê. Aqui a conta faz-se com os parâmetros do ficheiro, passo a passo, e uma segunda leitura confere.</p>
+<p><strong>Exemplo resolvido</strong> (exemplo, parâmetros sem fonte oficial). Pedido: "Processa o salário de novembro da Maria Silva, base 1000,00, só com os parâmetros do ficheiro. Mostra a conta e a fonte." O Claude responde algo como: SS 10% = 100,00; retenção 12% = 120,00; subsídio 22 x 6,00 = 132,00, isento (limite 9,00 por dia); líquido = 1000,00 menos 100,00 menos 120,00 mais 132,00 = 912,00. Segunda leitura (sessão nova): confere o líquido e avisa que as taxas são de exemplo e têm de ser confirmadas na fonte. Verificar: cada passo tem o parâmetro e a fonte? Erro típico: usar uma taxa de memória ou isentar o subsídio acima do limite. Aconselhamos: nunca fechar um recibo sem segunda leitura.</p>
+<p><strong>Passos:</strong></p>
 <ol>
 <li><strong>Processar um recibo.</strong></li>
 </ol>
@@ -623,6 +640,18 @@ Depois: Trabalhadora: PESSOA-001, NIF-001, IBAN-001
 </li>
 </ol>
 <h3>F. A vossa skill</h3>
+<p><strong>Contexto.</strong> Todos os meses repete-se o mesmo pedido de documentos em falta a vários clientes. À terceira vez, vira skill: guarda o método e dá sempre o mesmo resultado.</p>
+<p><strong>Exemplo resolvido</strong> (exemplo). Pedido: "Transforma isto numa skill chamada pedido-documentos-em-falta, com uma descrição que diga quando usar e os passos que seguimos. Sem dados de clientes." Resultado, em bruto:</p>
+<pre><code>---
+name: pedido-documentos-em-falta
+description: Escreve o rascunho de pedido de documentos em falta a um cliente, a partir da checklist do mês. Usar quando faltam documentos para fechar o IVA.
+---
+1. Ler a checklist do mês do cliente.
+2. Listar o que falta, em pontos.
+3. Escrever um rascunho curto. Nunca enviar.
+</code></pre>
+<p>Verificar: a descrição diz quando usar? Há nomes de clientes lá dentro (tirar)? Erro típico: uma skill que faz três coisas. Uma skill, uma tarefa.</p>
+<p><strong>Passos:</strong></p>
 <ol>
 <li>Escolha um trabalho que se repete (à terceira vez, vira skill) e faça-o uma vez com o Claude.</li>
 <li>Peça:</li>
@@ -637,6 +666,7 @@ Depois: Trabalhadora: PESSOA-001, NIF-001, IBAN-001
 </li>
 </ol>
 <h3>Clínica de dúvidas</h3>
+<p><strong>Exemplo.</strong> Dúvida má: "Como uso o Claude?" Dúvida boa, anonimizada: "Um trabalhador tem 2 faltas e 22 dias úteis, base 950,00. Como peço a conta ao Claude sem lhe dar o nome nem o NIF?" Uma dúvida de cada vez, com o caso sem nomes, NIF nem valores reais.</p>
 <p>Traga três dúvidas e um caso recorrente anonimizado. Resolvem-se ao vivo, no Claude Code, sempre com o caso anonimizado.</p>
 <h3>Fecho</h3>
 <p>Semáforo da casa: o Claude pode sozinho (modelos, textos sem identificação), depois do acordo (pastas reais, com regras deny e acordo de tratamento de dados) e nunca (senhas, salários reais ou saúde sem cópia anonimizada, IRS de particulares, processos disciplinares). Dúvidas: hello@povar.pt.</p></section><section class="sec" id="s12"><h2>12. Resolução de problemas</h2><h3>O Claude inventa</h3>

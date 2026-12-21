@@ -8,6 +8,12 @@ Regra de ouro: o que é importante nunca depende só de pedir. Skill e CLAUDE.md
 
 ## A. Configurar a máquina
 
+**Contexto.** Sem regras, o Claude é um colega novo que ninguém orientou: não sabe que só escreve rascunhos, onde guardar o que faz, nem que valores usar. Com o CLAUDE.md da casa e as skills, trabalha como o escritório trabalha.
+
+**Exemplo resolvido** (exemplo, pode não sair igual). Pedido mau: "Ajuda-me com a contabilidade." Pedido bom: "Que regras do CLAUDE.md e que skills tens carregadas?" O Claude responde algo como: regras da raiz (só rascunhos de email; números só com parâmetros com fonte e data; saídas só em `_Claude`; consultar o `MAPA-DE-PASTAS.md` e o `CARTEIRA.md`; dados de pessoas só em cópias anonimizadas) e as 9 skills do kit. Verificar: bate com o `CLAUDE.md` da raiz e com as 9 pastas do kit? Erro típico: lista menos skills (faltam pastas por copiar) ou cita regras que não estão no ficheiro (não carregou a pasta certa). Aconselhamos: começar sempre por esta pergunta numa sessão nova.
+
+**Passos:**
+
 1. **Conta.** Abra a aplicação Claude, entre com a conta da empresa e abra o separador Code.
    - Deve aparecer: o separador Code e a escolha de uma pasta.
    - Se falhar: o separador Code só existe em planos pagos; chame o formador.
@@ -34,6 +40,14 @@ Que regras do CLAUDE.md e que skills tens carregadas?
    - Se falhar: pode exigir consentimento de administrador (a direção ou a TI). Plano B: copie o email para `entrada/` do cliente e escreva o rascunho como texto. Nunca ative a permissão de enviar.
 
 ## B. Perguntar às pastas, mapa e CLAUDE.md
+
+**Contexto.** A Marta pergunta por email se ainda pode deduzir uma fatura de novembro. A Beatriz abre quatro pastas (2026, novembro, IVA, correspondência) para confirmar o que foi recebido. Com 120 clientes, é tempo gasto todos os dias.
+
+**Exemplo resolvido: pedir.** Pedido mau: "Vê o IVA da padaria." Pedido bom: "Na pasta da Padaria Estrela do Mar, procura em 2026/2026-11/IVA o resumo de IVA de novembro. Diz o caminho do ficheiro, resume em três linhas e indica o que não conseguiste confirmar." O Claude responde algo como: ficheiro `2026/2026-11/IVA/resumo_IVA_2026-11.xlsx`; vendas base 21000,00 e IVA 4830,00; compras e despesas base 13980,00 e IVA 3215,40; IVA a pagar 1614,60; por confirmar: não consta nenhuma data de entrega. Verificar: abrir o ficheiro e conferir 4830,00 menos 3215,40 = 1614,60. Erro típico: citar o mês errado ou inventar um prazo.
+
+**Exemplo resolvido: o mapa e o CLAUDE.md em bruto.** O mapa tem a estrutura (`<cliente>/<ano>/<ano-mês>/<tema>/`) e a contagem de pastas que se repetem, sem nomes de clientes. O CLAUDE.md proposto em `_Claude/notas` tem: como está organizada a pasta, particularidades (com [a confirmar] onde falta) e o que nunca se faz. Verificar: o que o Claude inventou? Erro típico: NIF, gerente ou contactos que não estão nos ficheiros. O Claude faz, vocês validam.
+
+**Passos:**
 
 1. **Perguntar.** Na pasta da Padaria Estrela do Mar:
 ```prompt
@@ -65,6 +79,14 @@ Com base no CARTEIRA.md, que clientes têm IVA com prazo este mês e ainda estã
 
 ## C. Dados: anonimizar e calcular na cópia
 
+**Contexto.** Chega um mapa de salários de 40 trabalhadores e querem-se os líquidos. O Claude lê tudo o que lhe damos, e o que lê sai do computador. A pergunta não é "o Claude é seguro?", é "o que lhe damos a ler?". Nunca se promete risco zero.
+
+**As quatro defesas e como se garante cada uma.** (1) Abrir só a pasta de um cliente: hábito e a skill `protecao-de-dados`; depende de nós. (2) Bloquear o sensível: regras deny, aplicadas pela aplicação e não pelo juízo do Claude; com o limite do terminal. (3) Cópia anonimizada: script local, determinístico, com o mapa fora da pasta. (4) Deixar de fora: decisão da direção e DPA. Escala de força: pedir no prompt (fraco), CLAUDE.md e skill (orientam), regras deny (impostas), não dar acesso (o mais forte). O que é importante nunca depende só de pedir.
+
+**Exemplo resolvido** (exemplo, parâmetros sem fonte oficial). Antes (nunca se mostra): `Trabalhador: Bruno Matos, NIF 299000022, NISS 12000000022, IBAN PT50 0000 0000 0000 0000 0002 2, base 950,00, 19 dias`. Depois, na cópia: `Trabalhador: PESSOA-002, NIF-002, NISS-002, IBAN-003, base 950,00, 19 dias`. Pedido: "Calcula o líquido da PESSOA-002, mostrando a conta e os parâmetros." O Claude responde algo como: 950,00 menos SS 95,00 menos retenção 114,00 mais subsídio isento 114,00 = 855,00. Verificar: pesquisar 9 dígitos, 11 dígitos, `PT50` e `@` na cópia e ler à procura de nomes. Erro típico: um nome ou uma morada que a lista não tinha.
+
+**Passos:**
+
 1. **Exemplo fictício.** Use a pasta `Salarios-confidencial` da Clínica (ficheiros inventados) e a lista `_escritorio/modelos/nomes-exemplo.txt`.
 2. **Correr o script fora do Claude.**
    - Windows (PowerShell), NÃO TESTADO num Windows:
@@ -87,6 +109,12 @@ Calcula o líquido da PESSOA-001, mostrando a conta e os parâmetros do ficheiro
 
 ## D. Email no vosso tom
 
+**Contexto.** A Marta pergunta se falta alguma fatura de novembro. A Beatriz responde curto e simpático, outra colega mais formal. O Claude escreve o rascunho, mas tem de soar a cada uma, e nunca envia.
+
+**Exemplo resolvido** (exemplo). Antes (genérico): "Prezada cliente, informamos que foram identificadas pendências documentais relativas ao período de novembro. Solicita-se o envio com a maior brevidade." Depois, na voz da Beatriz: "Bom dia Marta, faltam duas faturas de novembro: farinhas e embalagens. A Moagem Fictícia diz que emite as de farinhas até 5 de dezembro. Envie quando puder. Obrigada, Beatriz." Origem: `IVA/checklist_documentos_2026-11.xlsx` e `Correspondencia/carta_fornecedor_farinhas.docx`. Verificar: a lista bate com a checklist? Erro típico: dizer o número errado de faturas, dar um prazo que não consta ou prometer algo.
+
+**Passos:**
+
 1. Escreva três emails fictícios à vossa maneira. Peça ao Claude:
 ```prompt
 Analisa o tom destes três emails e escreve o meu guia de voz como uma skill pessoal chamada voz-<o meu nome>.
@@ -102,6 +130,12 @@ Usa a skill resposta-a-email-de-cliente e a minha voz: responde ao email em entr
 
 ## E. Salários, contratação e cessação, com fonte oficial e segunda leitura
 
+**Contexto.** Um cliente vai contratar uma pessoa em janeiro e quer o custo mensal e o líquido hoje. A conta faz-se à mão, com taxas de memória, e ninguém a revê. Aqui a conta faz-se com os parâmetros do ficheiro, passo a passo, e uma segunda leitura confere.
+
+**Exemplo resolvido** (exemplo, parâmetros sem fonte oficial). Pedido: "Processa o salário de novembro da Maria Silva, base 1000,00, só com os parâmetros do ficheiro. Mostra a conta e a fonte." O Claude responde algo como: SS 10% = 100,00; retenção 12% = 120,00; subsídio 22 x 6,00 = 132,00, isento (limite 9,00 por dia); líquido = 1000,00 menos 100,00 menos 120,00 mais 132,00 = 912,00. Segunda leitura (sessão nova): confere o líquido e avisa que as taxas são de exemplo e têm de ser confirmadas na fonte. Verificar: cada passo tem o parâmetro e a fonte? Erro típico: usar uma taxa de memória ou isentar o subsídio acima do limite. Aconselhamos: nunca fechar um recibo sem segunda leitura.
+
+**Passos:**
+
 1. **Processar um recibo.**
 ```prompt
 Processa o salário de novembro de 2026 da Maria Silva, base 1000,00, só com os parâmetros do ficheiro. Mostra a conta e a fonte de cada um.
@@ -116,6 +150,22 @@ Processa o salário de novembro de 2026 da Maria Silva, base 1000,00, só com os
 
 ## F. A vossa skill
 
+**Contexto.** Todos os meses repete-se o mesmo pedido de documentos em falta a vários clientes. À terceira vez, vira skill: guarda o método e dá sempre o mesmo resultado.
+
+**Exemplo resolvido** (exemplo). Pedido: "Transforma isto numa skill chamada pedido-documentos-em-falta, com uma descrição que diga quando usar e os passos que seguimos. Sem dados de clientes." Resultado, em bruto:
+```
+---
+name: pedido-documentos-em-falta
+description: Escreve o rascunho de pedido de documentos em falta a um cliente, a partir da checklist do mês. Usar quando faltam documentos para fechar o IVA.
+---
+1. Ler a checklist do mês do cliente.
+2. Listar o que falta, em pontos.
+3. Escrever um rascunho curto. Nunca enviar.
+```
+Verificar: a descrição diz quando usar? Há nomes de clientes lá dentro (tirar)? Erro típico: uma skill que faz três coisas. Uma skill, uma tarefa.
+
+**Passos:**
+
 1. Escolha um trabalho que se repete (à terceira vez, vira skill) e faça-o uma vez com o Claude.
 2. Peça:
 ```prompt
@@ -126,6 +176,10 @@ Transforma isto numa skill chamada [nome], com uma descrição que diga quando u
    - Se falhar: confirme que a descrição diz quando usar; uma skill, uma tarefa.
 
 ## Clínica de dúvidas
+
+**Exemplo.** Dúvida má: "Como uso o Claude?" Dúvida boa, anonimizada: "Um trabalhador tem 2 faltas e 22 dias úteis, base 950,00. Como peço a conta ao Claude sem lhe dar o nome nem o NIF?" Uma dúvida de cada vez, com o caso sem nomes, NIF nem valores reais.
+
+
 Traga três dúvidas e um caso recorrente anonimizado. Resolvem-se ao vivo, no Claude Code, sempre com o caso anonimizado.
 
 ## Fecho
