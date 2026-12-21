@@ -1,6 +1,6 @@
 ---
 name: mapa-de-pastas
-description: Gera e atualiza o MAPA-DE-PASTAS.md a partir dos NOMES das pastas de clientes (Cliente/Ano/Mês/Tema), sem ler ficheiros nem listar nomes de clientes, para o Claude encontrar documentos sem percorrer centenas de pastas. Usar quando houver muitas pastas de clientes ou o Claude demorar a encontrar documentos.
+description: Gera e atualiza o MAPA-DE-PASTAS.md (só a estrutura, a partir dos NOMES das pastas, sem nomes de clientes) e o CARTEIRA.md (uma linha por cliente, por código, só campos não confidenciais, a partir da secção Carteira dos CLAUDE.md). Usar quando houver muitas pastas de clientes, o Claude demorar a encontrar documentos ou for preciso responder a perguntas sobre vários clientes sem abrir a raiz.
 ---
 
 # Mapa de pastas (esboço para melhorarem)
@@ -18,3 +18,11 @@ Com cerca de 120 clientes e muitas subpastas, ligar tudo ao Claude significa mai
 - O mapa leva a ESTRUTURA, não os nomes dos clientes: os nomes dos clientes também são dados confidenciais e o que o Claude lê sai para a Anthropic. Se for preciso identificar clientes, usar códigos (`--clientes-com-codigo`), e a tabela código-nome NÃO fica numa pasta que o Claude abra.
 - Um `CLAUDE.md` em cada pasta de cliente com as particularidades dele. Carrega só quando o Claude entra nessa pasta.
 - Trabalhar: abrir o Claude Code na pasta do cliente em causa, nunca na raiz das 120. Pedir "procura em <ano>/<ano-mês>/<tema>" em vez de "procura em tudo".
+
+## Carteira: perguntas sobre vários clientes, sem dados sensíveis
+- Regra: um cliente, uma sessão. Para ver os dados de um cliente, abrir a pasta dele (seletor de pasta do Claude Code) numa sessão nova, com o código do cliente como nome da sessão. Não se abre a raiz com todos.
+- Para perguntas sobre vários clientes ("que clientes têm IVA trimestral por fechar este mês?"), usar o `CARTEIRA.md` na raiz: uma linha por cliente, por CÓDIGO, só com campos não pessoais e não confidenciais (tipo, regime de IVA, periodicidade, obrigações do mês, estado do mês, quem acompanha, nº de colaboradores em faixa).
+- Gerar ou atualizar: cada `CLAUDE.md` de cliente tem uma secção `## Carteira` com esses campos. Correr `python3 scripts/carteira.py <pasta-dos-clientes> --saida CARTEIRA.md`. O script só lê essa secção.
+- Nunca meter na carteira: NIF, nomes de pessoas, salários, IBAN, nem nomes de clientes (usar códigos). A tabela código-nome fica fora da pasta.
+- Isto não precisa de anonimização, porque não passa dados pessoais. A anonimização só entra quando se processam documentos com dados pessoais.
+- Perguntas que exigem os valores reais (somar salários de vários clientes) não se fazem no Claude com os documentos: ficam para depois, com cópia anonimizada ou uma folha de cálculo agregada.
